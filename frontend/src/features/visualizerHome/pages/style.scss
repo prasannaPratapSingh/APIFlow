@@ -1,0 +1,608 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&display=swap');
+
+// ─── Variables ───────────────────────────────────────────────
+$font: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+
+$bg-root: #0d0d0f;
+$bg-panel: #111113;
+$bg-deep: #0a0a0c;
+$bg-input: #0d0d0f;
+$bg-dark: #1a1a1f;
+
+$border-soft: #1e1e24;
+$border-mid: #2a2a32;
+
+$text-primary: #e2e8f0;
+$text-body: #c9d1d9;
+$text-muted: #6b7280;
+$text-dim: #4b5563;
+$text-faint: #444;
+$text-response: #a5f3a0;
+
+$accent: #f97316;
+$accent-yellow: #facc15;
+$accent-green: #4ade80;
+
+$radius-sm: 4px;
+$radius-md: 6px;
+$radius-lg: 8px;
+
+// ─── Keyframes ───────────────────────────────────────────────
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes slide {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    50% {
+        transform: translateX(250%);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+// ─── Root ────────────────────────────────────────────────────
+.visualizer {
+    font-family: $font;
+    background: $bg-root;
+    min-height: 100vh;
+    color: $text-body;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 24px 40px;
+    box-sizing: border-box;
+    gap: 0;
+}
+
+// ─── App Header ──────────────────────────────────────────────
+.app-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid $border-soft;
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        &__dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, $accent, $accent-yellow);
+            box-shadow: 0 0 8px rgba($accent, 0.5);
+            display: block;
+        }
+
+        &__text {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            color: $text-primary;
+        }
+    }
+
+    .header-sub {
+        font-size: 20px;
+        color: $text-muted;
+        letter-spacing: 0.1em;
+        padding-left: 10px;
+        border-left: 1px solid $border-mid;
+    }
+}
+
+// ─── URL Bar ─────────────────────────────────────────────────
+.url-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    position: relative;
+}
+
+// ─── Method Dropdown ─────────────────────────────────────────
+.drop-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.method-btn {
+    height: 42px;
+    padding: 0 14px;
+    border: 1px solid;
+    border-radius: $radius-md;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: $font;
+    transition: opacity 0.15s;
+    min-width: 100px;
+
+    .chevron {
+        margin-left: 6px;
+        opacity: 0.7;
+    }
+
+    &:hover {
+        opacity: 0.85;
+    }
+}
+
+.dropdown {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    background: #161618;
+    border: 1px solid $border-mid;
+    border-radius: $radius-lg;
+    z-index: 100;
+    min-width: 110px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+
+    &__item {
+        display: block;
+        width: 100%;
+        padding: 9px 14px;
+        border: none;
+        background: transparent;
+        text-align: left;
+        font-size: 15px;
+        font-weight: 700;
+        font-family: $font;
+        letter-spacing: 0.06em;
+        cursor: pointer;
+        transition: background 0.1s;
+
+        &:hover {
+            filter: brightness(1.2);
+        }
+    }
+}
+
+// ─── URL Input ───────────────────────────────────────────────
+.url-input {
+    flex: 1;
+    height: 42px;
+    background: $bg-input;
+    border: 1px solid $border-mid;
+    border-radius: $radius-md;
+    color: $text-primary;
+    font-size: 17px;
+    font-family: $font;
+    padding: 0 16px;
+    outline: none;
+    transition: border-color 0.15s;
+
+    &::placeholder {
+        color: $text-muted;
+    }
+
+    &:focus {
+        border-color: $accent;
+    }
+}
+
+// ─── Send Button ─────────────────────────────────────────────
+.send-btn {
+    height: 42px;
+    padding: 0 22px;
+    background: linear-gradient(135deg, $accent, $accent-yellow);
+    border: none;
+    border-radius: $radius-md;
+    color: $bg-root;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    font-family: $font;
+    flex-shrink: 0;
+    box-shadow: 0 0 20px rgba($accent, 0.25);
+    transition: opacity 0.15s, transform 0.1s;
+
+    &:hover:not(:disabled) {
+        opacity: 0.9;
+        transform: translateY(-1px);
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.7;
+    }
+
+    .send-icon {
+        margin-right: 6px;
+    }
+}
+
+.spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid $bg-root;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    display: inline-block;
+}
+
+// ─── Panel (Tabs) ─────────────────────────────────────────────
+.panel {
+    background: $bg-panel;
+    border: 1px solid $border-soft;
+    border-radius: $radius-lg;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.tab-bar {
+    display: flex;
+    border-bottom: 1px solid $border-soft;
+    background: $bg-root;
+}
+
+.tab {
+    padding: 10px 18px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: $text-muted;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    font-family: $font;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.15s;
+
+    &:hover {
+        color: $text-body;
+    }
+
+    &--active {
+        color: $accent;
+        border-bottom-color: $accent;
+    }
+
+    &__badge {
+        background: rgba($accent, 0.19);
+        color: $accent;
+        border-radius: 10px;
+        padding: 1px 6px;
+        font-size: 15px;
+        font-weight: 700;
+    }
+}
+
+.tab-content {
+    padding: 16px;
+    min-height: 120px;
+}
+
+// ─── KV Table ────────────────────────────────────────────────
+.kv-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.kv-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.kv-toggle {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px 2px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+
+    &--disabled {
+        opacity: 0.35;
+    }
+}
+
+.kv-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: block;
+    transition: background 0.2s;
+
+    &--on {
+        background: $accent-green;
+    }
+
+    &--off {
+        background: #555;
+    }
+}
+
+.kv-input {
+    flex: 1;
+    height: 34px;
+    background: $bg-input;
+    border: 1px solid $border-mid;
+    border-radius: 5px;
+    color: $text-body;
+    font-size: 16px;
+    font-family: $font;
+    padding: 0 10px;
+    outline: none;
+    transition: border-color 0.15s;
+
+    &::placeholder {
+        color: $text-muted;
+    }
+
+    &:focus {
+        border-color: $accent;
+    }
+
+    &--disabled {
+        opacity: 0.45;
+    }
+}
+
+.kv-sep {
+    color: $text-faint;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.kv-del {
+    background: transparent;
+    border: none;
+    color: #555;
+    font-size: 15px;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: $radius-sm;
+    flex-shrink: 0;
+    font-family: $font;
+    transition: color 0.15s;
+
+    &:hover {
+        color: #f87171;
+    }
+}
+
+.add-row-btn {
+    align-self: flex-start;
+    background: transparent;
+    border: 1px dashed $border-mid;
+    border-radius: 5px;
+    color: $text-dim;
+    font-size: 15px;
+    font-family: $font;
+    padding: 6px 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+    transition: border-color 0.15s, color 0.15s;
+
+    &:hover {
+        border-color: $accent;
+        color: $accent;
+    }
+
+    .plus-icon {
+        font-size: 17px;
+        line-height: 1;
+    }
+}
+
+// ─── Body Type Bar ───────────────────────────────────────────
+.body-type-bar {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.body-type-btn {
+    background: transparent;
+    border: 1px solid $border-mid;
+    border-radius: $radius-sm;
+    color: $text-muted;
+    font-size: 17px;
+    font-weight: 600;
+    font-family: $font;
+    letter-spacing: 0.06em;
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+
+    &:hover {
+        border-color: $text-muted;
+        color: $text-body;
+    }
+
+    &--active {
+        background: $bg-dark;
+        border-color: $accent;
+        color: $accent;
+    }
+}
+
+.body-textarea {
+    width: 100%;
+    min-height: 140px;
+    background: $bg-input;
+    border: 1px solid $border-mid;
+    border-radius: $radius-md;
+    color: $text-body;
+    font-size: 17px;
+    font-family: $font;
+    padding: 12px;
+    outline: none;
+    resize: vertical;
+    box-sizing: border-box;
+    line-height: 1.6;
+    transition: border-color 0.15s;
+
+    &::placeholder {
+        color: $text-muted;
+    }
+
+    &:focus {
+        border-color: $accent;
+    }
+}
+
+// ─── Empty / Notes ───────────────────────────────────────────
+.empty-note {
+    color: $text-dim;
+    font-size: 17px;
+    font-style: italic;
+    padding: 12px 0;
+}
+
+// ─── Response Panel ──────────────────────────────────────────
+.response-panel {
+    background: $bg-panel;
+    border: 1px solid $border-soft;
+    border-radius: $radius-lg;
+    overflow: hidden;
+    flex: 1;
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 16px;
+        background: $bg-root;
+        border-bottom: 1px solid $border-soft;
+    }
+
+    &__title {
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        color: $text-muted;
+    }
+
+    &__body {
+        padding: 16px;
+        min-height: 160px;
+    }
+}
+
+.response-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-pill {
+    border: 1px solid;
+    border-radius: $radius-sm;
+    padding: 2px 8px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.meta-tag {
+    background: $bg-dark;
+    color: $text-muted;
+    border-radius: $radius-sm;
+    padding: 2px 8px;
+    font-size: 15px;
+}
+
+// ─── Empty State ─────────────────────────────────────────────
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 0;
+    gap: 12px;
+
+    &__icon {
+        opacity: 0.3;
+    }
+
+    &__text {
+        color: $text-dim;
+        font-size: 15px;
+        margin: 0;
+        letter-spacing: 0.06em;
+    }
+}
+
+// ─── Loading Bar ─────────────────────────────────────────────
+.loading-bar {
+    width: 200px;
+    height: 3px;
+    background: $bg-dark;
+    border-radius: 2px;
+    overflow: hidden;
+
+    &__inner {
+        height: 100%;
+        width: 40%;
+        background: linear-gradient(90deg, $accent, $accent-yellow);
+        border-radius: 2px;
+        animation: slide 1s ease-in-out infinite;
+    }
+}
+
+// ─── Response Pre ────────────────────────────────────────────
+.response-pre {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: $text-response;
+    font-family: $font;
+    white-space: pre-wrap;
+    word-break: break-all;
+    background: $bg-deep;
+    padding: 14px;
+    border-radius: $radius-md;
+    border: 1px solid #1e2a1e;
+    max-height: 360px;
+    overflow-y: auto;
+
+    &--error {
+        color: #f87171;
+        border-color: #991b1b;
+    }
+
+    // Scrollbar styling
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: $bg-deep;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: $border-mid;
+        border-radius: 3px;
+    }
+}
